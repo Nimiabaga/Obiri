@@ -2,159 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Home - OBÍRÍ</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-  <style>
-    .soldout-label {
-      color: #fff;
-      background: #d91e1e;
-      border-radius: 0.35em;
-      padding: 0.07em 0.5em;
-      font-weight: bold;
-      margin-left: 0.6em;
-      font-size: 0.97em;
-      vertical-align: middle;
-      display: inline-block;
-    }
-    .food-card.soldout { opacity: 0.48; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0c0d" />
+  <title>OBÍRÍ — Restaurant &amp; Lounge</title>
+  <link rel="icon" type="image/png" href="images/obiri.png" />
+  <link rel="stylesheet" href="theme.css" />
 </head>
-<body>
-  <!-- Header (logo only; "RESTAURANT • LOUNGE" tag is via CSS) -->
-  <header class="animate__animated animate__fadeInDown">
-    <img src="images/obiri.png" alt="OBÍRÍ Restaurant & Lounge Logo" class="logo" />
-  </header>
-
-  <main>
-    <!-- Menu banner -->
-    <div class="menu-banner">
-      <h2>MENU</h2>
-    </div>
-
-    <!-- OBÍRÍ SPECIAL (home) -->
-    <section class="section active" aria-labelledby="obiri-special-title">
-      <h3 id="obiri-special-title" class="hero-title" style="text-align:center; margin:0 0 1rem;">OBÍRÍ SPECIAL</h3>
-
-      <div class="food-grid">
-        <!-- Fisherman Soup — Head (keep one soup) -->
-        <div class="food-card" id="card-fisherman-soup-red-snapper-head" tabindex="0">
-          <img src="images/obiri-fisherman-soup-head.jpg" alt="Fisherman Soup with Red Snapper Head" />
-          <div class="food-info">
-            <h4>Fisherman Soup<br><small>(Red Snapper Head, Ngolo, Periwinkle, shrimps, crab, tiger prawns)</small></h4>
-            <p id="price-fisherman-soup-red-snapper-head"></p>
-          </div>
-        </div>
-
-        <!-- Full Chicken Pepper Soup -->
-        <div class="food-card" id="card-full-chicken-pepper-soup" tabindex="0">
-          <img src="images/obiri-full-chicken-peppersoup.jpg" alt="Full Chicken Pepper Soup" />
-          <div class="food-info">
-            <h4>Full Chicken Pepper Soup</h4>
-            <p id="price-full-chicken-pepper-soup"></p>
-          </div>
-        </div>
-
-        <!-- Full Chicken Vegetable Sauce -->
-        <div class="food-card" id="card-full-chicken-vegetable-sauce" tabindex="0">
-          <img src="images/obiri-full-chicken-vegetable-sauce.jpg" alt="Full Chicken Vegetable Sauce" />
-          <div class="food-info">
-            <h4>Full Chicken Vegetable Sauce</h4>
-            <p id="price-full-chicken-vegetable-sauce"></p>
-          </div>
-        </div>
-
-        <!-- Palm Wine -->
-        <div class="food-card" id="card-palm-wine" tabindex="0">
-          <img src="images/obiri-palm-wine.jpg" alt="Palm Wine" />
-          <div class="food-info">
-            <h4>Palm Wine</h4>
-            <p id="price-palm-wine"></p>
-          </div>
-        </div>
+<body class="xmas">
+  <div class="shell">
+    <header class="brand">
+      <img class="logo" src="images/obiri.png" alt="OBÍRÍ Restaurant &amp; Lounge" />
+      <p class="tagline">Restaurant · Lounge</p>
+      <p class="xmas-only xmas-greeting"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2f7a55" d="M11 12c-2-3-6-3-8-1 2 0 3 1 3 3 1-1 3-1 5-2Zm2 0c2-3 6-3 8-1-2 0-3 1-3 3-1-1-3-1-5-2Z"/><circle cx="10.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="13.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="12" cy="11" r="1.8" fill="#e04b3c"/></svg>Merry Christmas from OBÍRÍ<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2f7a55" d="M11 12c-2-3-6-3-8-1 2 0 3 1 3 3 1-1 3-1 5-2Zm2 0c2-3 6-3 8-1-2 0-3 1-3 3-1-1-3-1-5-2Z"/><circle cx="10.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="13.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="12" cy="11" r="1.8" fill="#e04b3c"/></svg></p>
+    </header>
+    <main>
+      <nav class="link-list" aria-label="Menu">
+        <a class="link-row" href="./food.html"><span class="lr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M12 5v4"/><path d="M8.5 6.5 9.5 9"/><path d="M15.5 6.5 14.5 9"/></svg></span><span class="lr-text"><span class="lr-name">Food Menu</span><span class="lr-sub">Soups, pepper soup, grills &amp; more</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./drinks.html"><span class="lr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l-1 7a3 3 0 0 1-6 0L8 4Z"/><path d="M12 14v6"/><path d="M9 20h6"/></svg></span><span class="lr-text"><span class="lr-name">Drinks Menu</span><span class="lr-sub">Cocktails, spirits, wine &amp; softs</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./contact.html"><span class="lr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="lr-text"><span class="lr-name">Visit Us</span><span class="lr-sub">111 Woji Road, New GRA, Port Harcourt</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+      </nav>
+      <div class="section-head">
+        <h1 class="title fade"><span class="t-line" aria-hidden="true"></span><span class="t-text">OBÍRÍ Special</span><span class="t-line" aria-hidden="true"></span></h1>
       </div>
-    </section>
-  </main>
+      <div class="featured">
+        <div class="f-card" data-key="fisherman-soup-red-snapper-head"><img src="images/obiri-fisherman-soup-head.jpg" alt="Fisherman Soup" loading="lazy" /><div class="f-body"><span class="item-name">Fisherman Soup</span><span class="item-desc">Red Snapper Head, Ngolo, Periwinkle, shrimps, crab &amp; tiger prawns</span><span class="item-price">—</span></div></div>
+        <div class="f-card" data-key="full-chicken-pepper-soup"><img src="images/obiri-full-chicken-peppersoup.jpg" alt="Full Chicken Pepper Soup" loading="lazy" /><div class="f-body"><span class="item-name">Full Chicken Pepper Soup</span><span class="item-price">—</span></div></div>
+        <div class="f-card" data-key="full-chicken-vegetable-sauce"><img src="images/obiri-full-chicken-vegetable-sauce.jpg" alt="Full Chicken Vegetable Sauce" loading="lazy" /><div class="f-body"><span class="item-name">Full Chicken Vegetable Sauce</span><span class="item-price">—</span></div></div>
+        <div class="f-card" data-key="palm-wine"><img src="images/obiri-palm-wine.jpg" alt="Palm Wine" loading="lazy" /><div class="f-body"><span class="item-name">Palm Wine</span><span class="item-price">—</span></div></div>
+      </div>
+      <p class="note">Takeout ₦500</p>
+    </main>
 
-  <!-- Bottom Navigation (local file links) -->
-  <nav class="bottom-nav" aria-label="Primary">
-    <a href="./index.html" class="active">Home</a>
-    <a href="./food.html">Food</a>
-    <a href="./drinks.html">Drinks</a>
-    <a href="./contact.html">Contact</a>
-  </nav>
-
-  <!-- Interactive hover script -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const cards = document.querySelectorAll('.food-card');
-      cards.forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.removeProperty('--mouse-x');
-          card.style.removeProperty('--mouse-y');
-        });
-        // keyboard focus visual support
-        card.addEventListener('focus', () => card.classList.add('focus'));
-        card.addEventListener('blur',  () => card.classList.remove('focus'));
-      });
-    });
-  </script>
-
-  <!-- Live price sync from the admin backend (Google Sheet) -->
-  <script>
-    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzglCNUwMTg89aylX0vfv5_w9N1x2Ay1JKtNCq2AiP64vJ8ZuJjzaL9oHipM_-yJmxsww/exec';
-    const TOKEN = 'Forgive1988@';
-    function formatNaira(amount) {
-      if(!amount || isNaN(amount)) return '₦0';
-      return '₦' + Number(amount).toLocaleString();
-    }
-    function getIdFromName(name) {
-      return ('price-' + name)
-        .normalize("NFD").replace(/[̀-ͯ]/g, "")
-        .replace(/[^a-z0-9]/gi,'-')
-        .replace(/-+/g,'-')
-        .toLowerCase().replace(/-$/, '');
-    }
-    function getCardIdFromName(name) {
-      return ('card-' + name)
-        .normalize("NFD").replace(/[̀-ͯ]/g, "")
-        .replace(/[^a-z0-9]/gi,'-')
-        .replace(/-+/g,'-')
-        .toLowerCase().replace(/-$/, '');
-    }
-    function injectPrices() {
-      fetch(`${ENDPOINT}?token=${TOKEN}`)
-        .then(res => res.json())
-        .then(result => {
-          if(result.ok) {
-            result.rows.forEach(item => {
-              if(item.name) {
-                let priceId = getIdFromName(item.name);
-                let cardId = getCardIdFromName(item.name);
-                let priceElem = document.getElementById(priceId);
-                let cardElem = document.getElementById(cardId);
-                if(priceElem && cardElem) {
-                  priceElem.innerHTML = '';
-                  cardElem.classList.remove('soldout');
-                  if(item.available === true) {
-                    priceElem.textContent = formatNaira(item.price);
-                  } else {
-                    priceElem.innerHTML = `${formatNaira(item.price)} <span class="soldout-label">Sold Out</span>`;
-                    cardElem.classList.add('soldout');
-                  }
-                }
-              }
-            });
-          }
-        });
-    }
-    document.addEventListener('DOMContentLoaded', injectPrices);
-  </script>
+    <nav class="bottom-nav" aria-label="Primary">
+      <a href="./index.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5v8.5a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z"/></svg><span>Home</span></a>
+      <a href="./food.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M12 5v4"/><path d="M8.5 6.5 9.5 9"/><path d="M15.5 6.5 14.5 9"/></svg><span>Food</span></a>
+      <a href="./drinks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l-1 7a3 3 0 0 1-6 0L8 4Z"/><path d="M12 14v6"/><path d="M9 20h6"/></svg><span>Drinks</span></a>
+      <a href="./contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Contact</span></a>
+    </nav>
+  </div>
+  <script src="menu.js"></script>
 </body>
 </html>

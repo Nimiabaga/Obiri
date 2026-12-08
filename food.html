@@ -2,182 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Food — OBÍRÍ</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-  <style>
-    .menu-toggle{
-      display:flex;
-      justify-content:center;
-      gap:.6rem;
-      flex-wrap:wrap;
-      margin:1rem auto 1.2rem;
-      max-width:980px;
-      padding:0 .6rem;
-    }
-    .menu-toggle a{
-      padding:.55rem 1rem;
-      border-radius:8px;
-      font-weight:800;
-      text-decoration:none;
-      background:#0f0f0f;
-      border:1px solid var(--gold-deep);
-      color:var(--gold-solid);
-      transition:box-shadow .2s ease, transform .08s ease;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:3px;
-      min-width:140px;
-      text-align:center;
-    }
-    .menu-toggle a:hover{ box-shadow:0 0 10px rgba(232,193,49,.22); }
-    .menu-toggle a:active{ transform:scale(.98); box-shadow:inset 0 -2px 0 var(--gold-mid),0 0 10px rgba(232,193,49,.45); }
-    .menu-toggle .label-main{ display:block; font-size:0.95rem; line-height:1; }
-    .menu-toggle .label-sub{ display:block; font-size:0.78rem; font-weight:700; color:var(--muted); opacity:.95; }
-    .food-info p small{ font-weight:600; opacity:.9; }
-    .menu-toggle a:active::after{ opacity:1 }
-    .soldout-label {
-      color: #fff;
-      background: #d91e1e;
-      border-radius: 0.35em;
-      padding: 0.07em 0.5em;
-      font-weight: bold;
-      margin-left: 0.6em;
-      font-size: 0.97em;
-      vertical-align: middle;
-      display: inline-block;
-    }
-    .food-card.soldout { opacity: 0.48; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0c0d" />
+  <title>Food Menu — OBÍRÍ</title>
+  <link rel="icon" type="image/png" href="images/obiri.png" />
+  <link rel="stylesheet" href="theme.css" />
 </head>
-<body>
-  <header class="animate__animated animate__fadeInDown">
-    <img src="images/obiri.png" alt="OBÍRÍ Restaurant & Lounge Logo" class="logo" />
-  </header>
-
-  <div class="menu-banner"><h2>FOOD MENU</h2></div>
-  <nav class="menu-toggle" role="navigation" aria-label="Food categories">
-    <a href="./Soup-Mini-Wiri.html">
-      <span class="label-main">Soups</span>
-      <span class="label-sub">(Mini-wiri)</span>
-    </a>
-    <a href="./Proteins.html"><span class="label-main">Proteins</span></a>
-    <a href="./Pepper-dem-Anu-Gworogwu.html">
-      <span class="label-main">PEPPER DEM</span>
-      <span class="label-sub">(Anu-Gworogwu)</span>
-      <span class="label-sub">(Bites)</span>
-    </a>
-    <a href="./Rice-Arusi.html">
-      <span class="label-main">Rice</span>
-      <span class="label-sub">(Arusi)</span>
-    </a>
-    <a href="./sauce.html">
-      <span class="label-main">Sauce</span>
-      
-    </a>
-    <a href="./pepper-soup.html">
-      <span class="label-main">Pepper Soup</span>
-      <span class="label-sub">(Mini-wiri Gorogoro)</span>
-    </a>
-    <a href="./Barbeque.html"><span class="label-main">Barbeque</span></a>
-    <a href="./Swallow-otara.html">
-      <span class="label-main">Swallow</span>
-      <span class="label-sub">(Otara)</span>
-    </a>
-  </nav>
-  <main>
-    <div class="food-grid">
-      <!-- Isiewu -->
-      <div class="food-card" id="card-isiewu">
-        <img src="images/obiri-isiewu.jpg" alt="Isiewu" />
-        <div class="food-info">
-          <h4>Isiewu</h4>
-          <p id="price-isiewu"></p>
-        </div>
-      </div>
-      <!-- Bayelsa Suya -->
-      <div class="food-card" id="card-bayelsa-suya">
-        <img src="images/obiri-bayelsa-suya.jpg" alt="Bayelsa Suya" />
-        <div class="food-info">
-          <h4>Bayelsa Suya</h4>
-          <p id="price-bayelsa-suya"></p>
-        </div>
-      </div>
-      <!-- Bush Meat -->
-      <div class="food-card" id="card-bushmeat">
-        <img src="images/obiri-bush-meat.jpg" alt="BushMeat" />
-        <div class="food-info">
-          <h4>BushMeat</h4>
-          <p id="price-bushmeat"></p>
-        </div>
-      </div>
-      <!-- Abacha -->
-      <div class="food-card" id="card-abacha">
-        <img src="images/obiri-abacha.jpg" alt="Abacha" />
-        <div class="food-info">
-          <h4>Abacha</h4>
-          <p id="price-abacha"></p>
-        </div>
-      </div>
+<body class="xmas">
+  <div class="shell">
+    <header class="topbar"><a href="./index.html" aria-label="OBÍRÍ home"><img src="images/obiri.png" alt="OBÍRÍ" /></a></header>
+    <div class="page-hero fade"><img src="images/food-menu.jpg" alt="Food Menu" /></div>
+    <div class="page-head">
+        <h1 class="title fade"><span class="t-line" aria-hidden="true"></span><span class="t-text">Food Menu</span><span class="t-line" aria-hidden="true"></span></h1>
     </div>
-    <div class="tray-note">Takeout ₦500</div>
-  </main>
-  <nav class="bottom-nav" aria-label="Primary">
-    <a href="./index.html">Home</a>
-    <a href="./food.html" class="active">Food</a>
-    <a href="./drinks.html">Drinks</a>
-    <a href="./contact.html">Contact</a>
-  </nav>
-  <script>
-    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzglCNUwMTg89aylX0vfv5_w9N1x2Ay1JKtNCq2AiP64vJ8ZuJjzaL9oHipM_-yJmxsww/exec';
-    const TOKEN = 'Forgive1988@';
-    function formatNaira(amount) {
-      if(!amount || isNaN(amount)) return '₦0';
-      return '₦' + Number(amount).toLocaleString();
-    }
-    function getIdFromName(name) {
-      return ('price-' + name)
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]/gi,'-')
-        .replace(/-+/g,'-')
-        .toLowerCase().replace(/-$/, '');
-    }
-    function getCardIdFromName(name) {
-      return ('card-' + name)
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]/gi,'-')
-        .replace(/-+/g,'-')
-        .toLowerCase().replace(/-$/, '');
-    }
-    function injectPrices() {
-      fetch(`${ENDPOINT}?token=${TOKEN}`)
-        .then(res => res.json())
-        .then(result => {
-          if(result.ok) {
-            result.rows.forEach(item => {
-              if(item.type === 'Food' && item.name) {
-                let priceId = getIdFromName(item.name);
-                let cardId = getCardIdFromName(item.name);
-                let priceElem = document.getElementById(priceId);
-                let cardElem = document.getElementById(cardId);
-                if(priceElem && cardElem) {
-                  priceElem.innerHTML = '';
-                  cardElem.classList.remove('soldout');
-                  if(item.available === true) {
-                    priceElem.textContent = formatNaira(item.price);
-                  } else {
-                    priceElem.innerHTML = `${formatNaira(item.price)} <span class="soldout-label">Sold Out</span>`;
-                    cardElem.classList.add('soldout');
-                  }
-                }
-              }
-            });
-          }
-        });
-    }
-    document.addEventListener('DOMContentLoaded', injectPrices);
-  </script>
+    <main>
+      <nav class="link-list" aria-label="Food Menu categories">
+        <a class="link-row" href="./Soup-Mini-Wiri.html"><span class="lr-text"><span class="lr-name">Soups</span><span class="lr-sub">Mini-Wiri · Signature Pots</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./pepper-soup.html"><span class="lr-text"><span class="lr-name">Pepper Soup</span><span class="lr-sub">Mini-Wiri Gorogoro</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./Proteins.html"><span class="lr-text"><span class="lr-name">Proteins</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./Pepper-dem-Anu-Gworogwu.html"><span class="lr-text"><span class="lr-name">Pepper Dem</span><span class="lr-sub">Anu-Gworogwu · Bites</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./Rice-Arusi.html"><span class="lr-text"><span class="lr-name">Rice &amp; Sides</span><span class="lr-sub">Arusi</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./sauce.html"><span class="lr-text"><span class="lr-name">Sauces</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./Barbeque.html"><span class="lr-text"><span class="lr-name">Barbeque</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+        <a class="link-row" href="./Swallow-otara.html"><span class="lr-text"><span class="lr-name">Swallow</span><span class="lr-sub">Otara</span></span><span class="lr-arrow" aria-hidden="true">›</span></a>
+      </nav>
+      <p class="note">Takeout ₦500</p>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5v8.5a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z"/></svg><span>Home</span></a>
+      <a href="./food.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M12 5v4"/><path d="M8.5 6.5 9.5 9"/><path d="M15.5 6.5 14.5 9"/></svg><span>Food</span></a>
+      <a href="./drinks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l-1 7a3 3 0 0 1-6 0L8 4Z"/><path d="M12 14v6"/><path d="M9 20h6"/></svg><span>Drinks</span></a>
+      <a href="./contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Contact</span></a>
+    </nav>
+  </div>
+  <script src="menu.js"></script>
 </body>
 </html>
