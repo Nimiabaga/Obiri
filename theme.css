@@ -252,10 +252,16 @@ img{ display:block; max-width:100%; }
   background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
   overflow:hidden;
 }
-.slider{ position:relative; aspect-ratio:16 / 10; background:#000; }
-.slide{ position:absolute; inset:0; opacity:0; transition:opacity .9s ease; }
+.slider{ position:relative; aspect-ratio:1 / 1; background:#000; }
+.slide{ position:absolute; inset:0; opacity:0; overflow:hidden; transition:opacity .9s ease; }
 .slide.active{ opacity:1; }
-.slide img{ width:100%; height:100%; object-fit:cover; }
+/* show the whole photo (flyers included); a blurred copy fills the edges */
+.slide::before{
+  content:""; position:absolute; inset:-30px;
+  background:var(--photo) center / cover no-repeat;
+  filter:blur(22px) brightness(.45);
+}
+.slide img{ position:relative; width:100%; height:100%; object-fit:contain; }
 .map{ aspect-ratio:16 / 10; }
 .map iframe{ width:100%; height:100%; border:0; display:block; filter:grayscale(.3) contrast(1.05); }
 .info-row{
@@ -361,9 +367,12 @@ html.splash-pending body::after{
   animation:spUp .8s var(--ease) .7s both;
 }
 #splash .sp-hint{
-  position:absolute; left:0; right:0; bottom:calc(30px + env(safe-area-inset-bottom));
-  font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.28);
-  animation:spUp .6s var(--ease) 1.1s both;
+  position:absolute; left:0; right:0; bottom:calc(34px + env(safe-area-inset-bottom));
+  font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+  animation:spUp .6s var(--ease) 1.1s both, spBlink 2s ease-in-out 1.7s infinite;
 }
+#splash.playing .sp-hint{ animation:none; color:var(--gold-lt); letter-spacing:.3em; }
+@keyframes spBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
 @keyframes spLogo{ from{ opacity:0; transform:scale(.9); } to{ opacity:1; transform:none; } }
 @keyframes spUp{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }

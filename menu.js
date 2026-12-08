@@ -74,7 +74,7 @@
       '<div class="sp-holly"><svg viewBox="0 0 24 24"><path fill="#2f7a55" d="M11 12c-2-3-6-3-8-1 2 0 3 1 3 3 1-1 3-1 5-2Zm2 0c2-3 6-3 8-1-2 0-3 1-3 3-1-1-3-1-5-2Z"/><circle cx="10.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="13.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="12" cy="11" r="1.8" fill="#e04b3c"/></svg></div>' +
       '<p class="sp-title">Merry Christmas</p>' +
       '<p class="sp-sub">&amp; a Happy New Year</p>' +
-      '<span class="sp-hint">Tap to enter</span>';
+      '<span class="sp-hint">Tap to continue</span>';
     document.body.appendChild(sp);
     root.classList.remove('splash-pending');
     try { sessionStorage.setItem('obiri-splash', '1'); } catch (e) {}
@@ -86,12 +86,13 @@
       setTimeout(() => sp.remove(), 700);
     };
     // No tap: move on quietly.
-    const autoClose = setTimeout(close, 4000);
+    const autoClose = setTimeout(close, 5000);
     // Tap: phones only allow sound after a tap, so the tune starts here.
     sp.addEventListener('click', () => {
       if (closed) return;
       clearTimeout(autoClose);
-      sp.querySelector('.sp-hint').textContent = '♪';
+      sp.classList.add('playing');
+      sp.querySelector('.sp-hint').textContent = '♪ ♫ ♪';
       playTune();
       setTimeout(close, 3500);
     }, { once: true });
