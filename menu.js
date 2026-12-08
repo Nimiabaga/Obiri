@@ -60,8 +60,62 @@
   const now = new Date();
   const m = now.getMonth(), d = now.getDate();
   const festive = (m === 11) || (m === 0 && d <= 6);
-  if (!festive) { document.body.classList.remove('xmas'); return; }
-  if (!document.body.classList.contains('xmas')) return;
+  const root = document.documentElement;
+  if (!festive) { document.body.classList.remove('xmas'); root.classList.remove('splash-pending'); return; }
+  if (!document.body.classList.contains('xmas')) { root.classList.remove('splash-pending'); return; }
+
+  // Splash: the inline script in <head> sets .splash-pending on the first page of a visit.
+  if (root.classList.contains('splash-pending')) {
+    const sp = document.createElement('div');
+    sp.id = 'splash';
+    sp.setAttribute('aria-hidden', 'true');
+    sp.innerHTML =
+      '<img class="sp-logo" src="images/obiri.png" alt="" />' +
+      '<div class="sp-holly"><svg viewBox="0 0 24 24"><path fill="#2f7a55" d="M11 12c-2-3-6-3-8-1 2 0 3 1 3 3 1-1 3-1 5-2Zm2 0c2-3 6-3 8-1-2 0-3 1-3 3-1-1-3-1-5-2Z"/><circle cx="10.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="13.5" cy="13.5" r="1.8" fill="#c0392b"/><circle cx="12" cy="11" r="1.8" fill="#e04b3c"/></svg></div>' +
+      '<p class="sp-title">Merry Christmas</p>' +
+      '<p class="sp-sub">&amp; a Happy New Year</p>' +
+      '<span class="sp-hint">Tap to enter</span>';
+    document.body.appendChild(sp);
+    root.classList.remove('splash-pending');
+    try { sessionStorage.setItem('obiri-splash', '1'); } catch (e) {}
+    let closed = false;
+    const close = () => {
+      if (closed) return;
+      closed = true;
+      sp.classList.add('out');
+      setTimeout(() => sp.remove(), 700);
+    };
+    // No tap: move on quietly.
+    const autoClose = setTimeout(close, 4000);
+    // Tap: phones only allow sound after a tap, so the tune starts here.
+    sp.addEventListener('click', () => {
+      if (closed) return;
+      clearTimeout(autoClose);
+      sp.querySelector('.sp-hint').textContent = '♪';
+      playTune();
+      setTimeout(close, 3500);
+    }, { once: true });
+  }
+
+  // Short Christmas tune (~10 s), fades out and stops by itself.
+  function playTune() {
+    try {
+      const a = new Audio('audio/christmas.mp3');
+      a.volume = 0.5;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {});
+      const fade = setInterval(() => {
+        if (a.currentTime >= 8.5) a.volume = Math.max(0, a.volume - 0.05);
+        if (a.currentTime >= 10 || a.volume === 0 || a.ended) {
+          a.pause();
+          clearInterval(fade);
+        }
+      }, 100);
+      setTimeout(() => { a.pause(); clearInterval(fade); }, 12000); // hard stop
+
+    } catch (e) {}
+  }
+
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const canvas = document.createElement('canvas');

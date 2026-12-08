@@ -7,8 +7,23 @@
   <title>OBÍRÍ — Restaurant &amp; Lounge</title>
   <link rel="icon" type="image/png" href="images/obiri.png" />
   <link rel="stylesheet" href="theme.css" />
+  <script>
+    // Christmas splash: cover the page on the first view of a visit (menu.js draws the splash).
+    (function () {
+      try {
+        var d = new Date(), m = d.getMonth();
+        var festive = m === 11 || (m === 0 && d.getDate() <= 6);
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (festive && !reduce && !sessionStorage.getItem('obiri-splash')) {
+          var root = document.documentElement;
+          root.classList.add('splash-pending');
+          setTimeout(function () { root.classList.remove('splash-pending'); }, 4000); // never stay covered
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body class="xmas">
+<body class="xmas" data-page="home">
   <div class="shell">
     <header class="brand">
       <img class="logo" src="images/obiri.png" alt="OBÍRÍ Restaurant &amp; Lounge" />
@@ -25,9 +40,9 @@
         <h1 class="title fade"><span class="t-line" aria-hidden="true"></span><span class="t-text">OBÍRÍ Special</span><span class="t-line" aria-hidden="true"></span></h1>
       </div>
       <div class="featured">
-        <div class="f-card" data-key="fisherman-soup-red-snapper-head"><img src="images/obiri-fisherman-soup-head.jpg" alt="Fisherman Soup" loading="lazy" /><div class="f-body"><span class="item-name">Fisherman Soup</span><span class="item-desc">Red Snapper Head, Ngolo, Periwinkle, shrimps, crab &amp; tiger prawns</span><span class="item-price">—</span></div></div>
-        <div class="f-card" data-key="full-chicken-pepper-soup"><img src="images/obiri-full-chicken-peppersoup.jpg" alt="Full Chicken Pepper Soup" loading="lazy" /><div class="f-body"><span class="item-name">Full Chicken Pepper Soup</span><span class="item-price">—</span></div></div>
-        <div class="f-card" data-key="full-chicken-vegetable-sauce"><img src="images/obiri-full-chicken-vegetable-sauce.jpg" alt="Full Chicken Vegetable Sauce" loading="lazy" /><div class="f-body"><span class="item-name">Full Chicken Vegetable Sauce</span><span class="item-price">—</span></div></div>
+        <div class="f-card" data-key="fisherman-soup-red-snapper-head"><img src="images/home-fisherman-soup.jpg" alt="Fisherman Soup" loading="lazy" /><div class="f-body"><span class="item-name">Fisherman Soup</span><span class="item-desc">Red Snapper Head, Ngolo, Periwinkle, shrimps, crab &amp; tiger prawns</span><span class="item-price">—</span></div></div>
+        <div class="f-card" data-key="full-chicken-pepper-soup"><img src="images/home-chicken-pepper-soup.jpg" alt="Full Chicken Pepper Soup" loading="lazy" /><div class="f-body"><span class="item-name">Full Chicken Pepper Soup</span><span class="item-price">—</span></div></div>
+        <div class="f-card" data-key="full-chicken-vegetable-sauce"><img src="images/home-vegetable-sauce.jpg" alt="Full Chicken Vegetable Sauce" loading="lazy" /><div class="f-body"><span class="item-name">Full Chicken Vegetable Sauce</span><span class="item-price">—</span></div></div>
         <div class="f-card" data-key="palm-wine"><img src="images/obiri-palm-wine.jpg" alt="Palm Wine" loading="lazy" /><div class="f-body"><span class="item-name">Palm Wine</span><span class="item-price">—</span></div></div>
       </div>
       <p class="note">Takeout ₦500</p>

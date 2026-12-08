@@ -7,6 +7,24 @@
   <title>Proteins — OBÍRÍ</title>
   <link rel="icon" type="image/png" href="images/obiri.png" />
   <link rel="stylesheet" href="theme.css" />
+  <script>
+    // Christmas splash: cover the page on the first view of a visit (menu.js draws the splash).
+    (function () {
+      try {
+        var d = new Date(), m = d.getMonth();
+        var festive = m === 11 || (m === 0 && d.getDate() <= 6);
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (festive && !reduce && !sessionStorage.getItem('obiri-splash')) {
+          // First page of the visit isn't home: start the visit on home, where the splash plays.
+          location.replace('./index.html');
+          return;
+          var root = document.documentElement;
+          root.classList.add('splash-pending');
+          setTimeout(function () { root.classList.remove('splash-pending'); }, 4000); // never stay covered
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="xmas" data-type="Food" data-cats="protein">
   <div class="shell">
